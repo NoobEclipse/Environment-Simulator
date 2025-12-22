@@ -4,7 +4,7 @@ public class OrbitalCameraController : MonoBehaviour
 {
     // --- Public Settings (Adjust in Inspector) ---
     public Transform target;          // The object the camera rotates around (The Jar).
-    public float distance = 5.0f;     // The distance the camera is from the target.
+    public float distance = 4.0f;     // The distance the camera is from the target.
     public float rotationSpeed = 5.0f; // How fast the camera rotates.
     public float scrollSpeed = 10.0f;  // How fast the distance changes when scrolling.
 
@@ -33,15 +33,8 @@ public class OrbitalCameraController : MonoBehaviour
             currentY -= Input.GetAxis("Mouse Y") * rotationSpeed;
 
             // Clamp the vertical angle to keep the camera above/around the jar.
-            currentY = Mathf.Clamp(currentY, Y_ANGLE_MIN, Y_ANGLE_MAX);
+            currentY = Mathf.Clamp(currentY, -25.0f, 30.0f);
         }
-
-        // --- 2. Get User Input (Scroll for Zoom) ---
-        float scrollInput = Input.GetAxis("Mouse ScrollWheel");
-        distance -= scrollInput * scrollSpeed;
-
-        // Clamp the distance to prevent the camera from going too far or clipping inside the jar.
-        distance = Mathf.Clamp(distance, 2f, 10f); // Adjust min/max distance as needed.
     }
 
     void LateUpdate()
