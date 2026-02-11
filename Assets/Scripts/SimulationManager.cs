@@ -13,6 +13,7 @@ public class SimulationManager : MonoBehaviour
     public float P_GF = 50f;
     public float P_CB = 50f;
     public float W_Waste = 50f;
+    public int turnCount = 0;
 
     // --- 2. UI/Input Links ---
     [Header("Environmental Value Displays")]
@@ -34,26 +35,25 @@ public class SimulationManager : MonoBehaviour
     public TextMeshProUGUI BeetleText;
     public TextMeshProUGUI WasteText;
 
+    [Header("Turn Tracking")]
+    public TextMeshProUGUI TurnCounter;
+
     // --- 3. Simulation Control ---
     public float tickInterval = 5f; // Simulation step every 5 seconds
     private float timer;
 
     void Update()
     {
-        // Control the simulation tick interval
-        timer += Time.deltaTime;
-        if (timer >= tickInterval)
-        {
-            RunSimulationTick();
-            timer = 0f;
-        }
 
         // Update the UI constantly for smooth feedback
         UpdatePopulationDisplay();
+
+        
     }
 
-    void RunSimulationTick()
+    public void RunSimulationTick()
     {
+        
         // 1. Get Environmental Inputs (E)
         float E_L = LightSlider.value;
         float E_W = WaterSlider.value;
@@ -94,6 +94,9 @@ public class SimulationManager : MonoBehaviour
 
         // Waste is clamped between a min (0) and max (200) value.
         W_Waste += delta_W; W_Waste = Mathf.Clamp(W_Waste, 0f, 200f);
+
+        // Display Turn Count
+        turnCount++;
     }
 
     void UpdatePopulationDisplay()
@@ -110,5 +113,7 @@ public class SimulationManager : MonoBehaviour
         LightValueText.text = LightSlider.value.ToString("F1");
         WaterValueText.text = WaterSlider.value.ToString("F1");
         TempValueText.text = TempSlider.value.ToString("F1");
+
+        TurnCounter.text = $"Turn: {turnCount}";
     }
 }
