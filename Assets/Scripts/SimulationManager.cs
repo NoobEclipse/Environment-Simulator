@@ -6,13 +6,13 @@ public class SimulationManager : MonoBehaviour
 {
     // --- 1. Population Variables ---
     [Header("Current Population Data")]
-    public float P_SL = 50f;
-    public float P_FS = 50f;
-    public float P_RH = 50f;
-    public float P_SW = 50f;
-    public float P_GF = 50f;
-    public float P_CB = 50f;
-    public float W_Waste = 50f;
+    public float P_SL;
+    public float P_FS;
+    public float P_RH;
+    public float P_SW;
+    public float P_GF;
+    public float P_CB;
+    public float W_Waste;
     public int turnCount = 0;
 
     // --- 2. UI/Input Links ---
@@ -42,13 +42,27 @@ public class SimulationManager : MonoBehaviour
     public float tickInterval = 5f; // Simulation step every 5 seconds
     private float timer;
 
+    void Start()
+    {
+        // Randomize initial populations within a reasonable range (e.g., 20 to 80)
+        P_SL = Random.Range(30f, 70f);
+        P_FS = Random.Range(30f, 70f);
+        P_RH = Random.Range(20f, 50f); // Keep consumers lower at start
+        P_SW = Random.Range(20f, 50f);
+        P_GF = Random.Range(10f, 30f); // Start regulators low
+        P_CB = Random.Range(5f, 15f);  // Predators should be rare
+        W_Waste = Random.Range(0f, 20f);
+
+        // Reset the turn counter
+        turnCount = 0;
+
+        // Initial UI Update so it doesn't show "50" for a split second
+        UpdatePopulationDisplay();
+    }
+
     void Update()
     {
-
-        // Update the UI constantly for smooth feedback
         UpdatePopulationDisplay();
-
-        
     }
 
     public void RunSimulationTick()
