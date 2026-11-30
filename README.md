@@ -1,1 +1,1 @@
-This is a 'game' i came up with in which you are a terrarium owner and the primary goal is to keep a stable and steady environment within confined bounds and within a confined space.
+This is my Environmental Awareness Simulator, An interactive 3D desktop terrarium prototype centred on ecological balance and system-driven gameplay, where players manipulate Light, Temperature, and Water parameters to sustain a multi-species ecosystem.
